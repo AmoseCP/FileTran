@@ -421,36 +421,7 @@ impl Desktop {
                             ui.set_min_width((ui.available_width() - 19.0).max(0.0));
                             match message.payload {
                                 Payload::Text { text } => {
-                                    let mut read_only = text.as_ref();
-                                    let output = TextEdit::multiline(&mut read_only)
-                                        .id_salt(("transfer_text", message.id))
-                                        .frame(false)
-                                        .margin(Margin::ZERO)
-                                        .desired_width(f32::INFINITY)
-                                        .desired_rows(1)
-                                        .show(ui);
-                                    output.response.context_menu(|ui| {
-                                        let selected = output
-                                            .state
-                                            .cursor
-                                            .char_range()
-                                            .filter(|range| !range.is_empty());
-                                        let copy = Button::new(
-                                            lang.text("复制所选文字", "Copy selection"),
-                                        );
-                                        if ui.add_enabled(selected.is_some(), copy).clicked()
-                                            && let Some(range) = selected
-                                        {
-                                            ui.ctx().copy_text(range.slice_str(&text).to_owned());
-                                            self.notice = Some(Notice::Copied);
-                                            ui.close();
-                                        }
-                                    });
-                                    if ui.small_button(lang.text("复制全文", "Copy all")).clicked()
-                                    {
-                                        ui.ctx().copy_text(text.to_string());
-                                        self.notice = Some(Notice::Copied);
-                                    }
+                                    self.message_text(ui, message.id, &text);
                                 }
                                 Payload::File { name, size, path } => {
                                     ui.label(RichText::new(&name).strong());
@@ -467,6 +438,55 @@ impl Desktop {
                     ui.add_space(5.0);
                 }
             });
+    }
+
+    fn message_text(&mut self, ui: &mut Ui, message_id: u64, text: &str) {
+        let lang = self.language;
+        let id = ui.make_persistent_id(("transfer_text", message_id));
+        // egui moves the selection cursor on any mouse press, including a right-click.
+        let previous = if ui
+            .input(|input| input.pointer.button_pressed(egui::PointerButton::Secondary))
+            && ui.memory(|memory| memory.has_focus(id))
+        {
+            TextEdit::load_state(ui.ctx(), id).and_then(|state| state.cursor.char_range())
+        } else {
+            None
+        };
+
+        let mut read_only = text;
+        let mut output = TextEdit::multiline(&mut read_only)
+            .id(id)
+            .frame(false)
+            .margin(Margin::ZERO)
+            .desired_width(f32::INFINITY)
+            .desired_rows(1)
+            .show(ui);
+        if output.response.hovered()
+            && let Some(range) = previous
+        {
+            output.state.cursor.set_char_range(Some(range));
+            TextEdit::store_state(ui.ctx(), id, output.state.clone());
+            ui.ctx().request_repaint();
+        }
+        output.response.context_menu(|ui| {
+            let selected = output
+                .state
+                .cursor
+                .char_range()
+                .filter(|range| !range.is_empty());
+            let copy = Button::new(lang.text("复制所选文字", "Copy selection"));
+            if ui.add_enabled(selected.is_some(), copy).clicked()
+                && let Some(range) = selected
+            {
+                ui.ctx().copy_text(range.slice_str(text).to_owned());
+                self.notice = Some(Notice::Copied);
+                ui.close();
+            }
+        });
+        if ui.small_button(lang.text("复制全文", "Copy all")).clicked() {
+            ui.ctx().copy_text(text.to_owned());
+            self.notice = Some(Notice::Copied);
+        }
     }
 
     fn empty_state(&self, ui: &mut Ui, title: &str, body: &str) {
