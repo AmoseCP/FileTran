@@ -1,0 +1,12 @@
+**
+!Cargo.toml
+!Cargo.lock
+!README.md
+!src/
+!src/**
+!web/
+!web/**
+!assets/
+!assets/**
+!scripts/
+!scripts/**

@@ -1,0 +1,70 @@
+# FileTran · 局域网文件互传
+
+Rust 桌面应用，支持 Windows、macOS 和 Linux。手机用相机扫码，在浏览器里与电脑双向传输文本和文件。界面默认简体中文，电脑和手机均可独立切换为 English。
+
+## 使用方法
+
+1. 打开电脑上的 FileTran，将手机和电脑连到同一 Wi-Fi。若系统询问是否允许网络访问，请允许访问受信任的本地网络。
+2. 在手机上扫描二维码，打开连接页。有效期为 **60 秒**，点击 **刷新二维码** 会立即让旧码失效。已配对的手机可继续传输。
+3. 电脑和手机均可通过 **选择文件** 发送。Windows、macOS 和 Linux X11 下，电脑也可拖入文件。收到文本后可复制，收到文件后可保存或下载。每个文件最大 **512 MiB**，文本消息最大 **32 KiB**（UTF-8）。
+4. 多台手机可在同一个二维码的有效期内分别扫码。电脑在传输记录上方选择目标手机。
+
+如果扫码后打不开，可在桌面左侧切换 **局域网地址** 并重新扫码。访客 Wi-Fi 的设备隔离功能可能阻止连接。传输使用局域网 HTTP，适合受信任的 Wi-Fi。文件在桌面应用运行期间暂存在电脑上，请及时保存需要保留的文件。关闭应用后会话结束。
+
+## 下载与构建
+
+从 [GitHub Releases](https://github.com/AmoseCP/FileTran/releases/latest) 下载对应系统的发行包。下方的 `dist/` 路径适用于本地构建。
+
+- **macOS 12 或更高版本**：解压 `dist/FileTran-macOS.zip`，打开 `FileTran.app`。通用版本支持 Apple Silicon 与 Intel。应用使用临时本地签名，未做 Apple 公证。若从网上下载后被 Gatekeeper 拦截，可在确认来源后从「系统设置 → 隐私与安全性」打开。
+- **Windows 10/11 x64**：打开 `dist/FileTran-Windows-x64.zip` 中的 `FileTran.exe`，或在 Windows 上按以下命令构建。首次启动时，可按系统提示允许专用网络访问。
+
+### Linux 安装
+
+Linux 提供 x86_64（Intel / AMD）和 ARM64 两个版本。支持 Wayland 和 X11 图形会话。
+
+| 系统 | 安装包 |
+| --- | --- |
+| Ubuntu、Debian 和 Linux Mint | 安装 `dist/filetran_0.1.0_amd64.deb` 或 `dist/filetran_0.1.0_arm64.deb`，然后从应用菜单打开 FileTran。 |
+| Fedora、Arch、openSUSE 等使用 glibc 的发行版 | 解压 `dist/FileTran-Linux-x86_64.tar.gz` 或 `dist/FileTran-Linux-aarch64.tar.gz`，在解压目录运行 `./filetran`。 |
+
+APT 安装示例（ARM64 请换成对应的包）：
+
+```sh
+sudo apt install ./dist/filetran_0.1.0_amd64.deb
+```
+
+便携版以 glibc 2.31 为兼容基线，需要已有桌面环境和 OpenGL/EGL 运行库。文件选择和保存需要支持文件选择的桌面 Portal 或 Zenity。使用 musl 的 Alpine Linux 不适用该便携包。
+
+### 从源代码构建
+
+源代码需要 Rust stable。开发运行和测试：
+
+```sh
+cargo run --locked
+cargo test --locked
+```
+
+macOS 通用包（需安装 Xcode 命令行工具）：
+
+```sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+scripts/package-macos.sh universal
+```
+
+Windows（MSVC 工具链需安装 Visual Studio 的 C++ 生成工具）：
+
+```powershell
+./scripts/package-windows.ps1
+# dist\FileTran-Windows-x64.zip
+```
+
+Linux 发布包（采用 Debian 11 构建环境）：
+
+```sh
+docker build --platform linux/amd64 -f scripts/linux.Dockerfile --output type=local,dest=dist .
+docker build --platform linux/arm64 -f scripts/linux.Dockerfile --output type=local,dest=dist .
+```
+
+也可在 Linux 上运行 `scripts/package-linux.sh` 生成当前架构的发布包，需要 Cargo、GNU binutils 和 `dpkg-deb`。
+
+内置字体为 [Noto Sans SC](https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans)，使用 [SIL Open Font License](assets/NotoSansSC-OFL.txt)。

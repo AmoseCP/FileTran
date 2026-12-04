@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #162f2a;
+  background: #f3f7f5;
+  --ink: #162f2a;
+  --muted: #4e655f;
+  --teal: #006857;
+  --mint: #def4eb;
+  --paper: #f3f7f5;
+  --line: #dee9e4;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, select, textarea { font: inherit; }
+button, select, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid #006857;
+  outline-offset: 3px;
+}
+
+.shell { width: min(100%, 705px); margin: auto; padding: 24px 18px 52px; }
+.masthead, .identity, .actions, .connection, .attachment { display: flex; align-items: center; }
+.masthead { justify-content: space-between; gap: 14px; }
+.identity { gap: 11px; }
+.identity b { display: block; font-size: 22px; line-height: 1.05; letter-spacing: -.045em; }
+.identity div span { display: block; color: var(--muted); font-size: 12px; margin-top: 5px; }
+.mark, .empty-icon {
+  display: grid; place-items: center; flex: none;
+  width: 43px; height: 43px; border-radius: 13px;
+}
+.mark { background: var(--teal); color: white; font-size: 29px; line-height: 1; }
+select, button, .download {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  min-height: 42px;
+  background: white;
+  color: var(--ink);
+}
+select { min-height: 38px; font-size: 13px; }
+button, .download { font-weight: 650; cursor: pointer; }
+button:hover, .download:hover { background: var(--mint); }
+button:disabled { opacity: .6; cursor: default; }
+
+.intro { padding: 29px 0 20px; }
+.connection {
+  width: fit-content; gap: 7px; border-radius: 999px;
+  padding: 5px 11px; color: var(--muted); background: #e8eee9;
+  font-size: 12px; font-weight: 750;
+}
+.connection[data-state="connected"] { color: var(--teal); background: var(--mint); }
+.connection[data-state="offline"] { color: #8c3225; background: #f8e6e2; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+h1 { margin: 12px 0 6px; font-size: clamp(29px, 6vw, 41px); line-height: 1.2; letter-spacing: -.035em; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+p { margin: 0; }
+.intro p, .notice, #empty { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.card { margin-bottom: 12px; padding: 17px; border: 1px solid var(--line); border-radius: 19px; background: white; }
+textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 11px;
+  padding: 11px; background: var(--paper); color: var(--ink);
+  line-height: 1.5; resize: vertical;
+}
+textarea::placeholder { color: var(--muted); }
+.actions { gap: 10px; justify-content: space-between; margin-top: 7px; }
+.primary { color: white; background: var(--teal); border-color: var(--teal); }
+.primary:hover { background: #005849; }
+.notice { margin-top: 8px; overflow-wrap: anywhere; }
+.notice[data-error="true"] { color: #8c3225; }
+progress { display: block; margin-top: 12px; width: 100%; accent-color: var(--teal); }
+#empty { display: grid; justify-items: center; gap: 7px; text-align: center; padding: 13px 0 20px; }
+.empty-icon { background: var(--mint); color: var(--teal); font-size: 27px; }
+ol { list-style: none; margin: 0; padding: 0; }
+ol li { margin-bottom: 10px; }
+ol li:last-child { margin-bottom: 0; }
+.sender { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.bubble { border-radius: 10px; padding: 10px 12px; background: var(--paper); }
+[data-sender="phone"] .bubble { background: var(--mint); }
+.message-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 8px; }
+.attachment { justify-content: space-between; gap: 10px; }
+.attachment > div { min-width: 0; }
+.attachment strong { display: block; overflow-wrap: anywhere; }
+.size { color: var(--muted); font-size: 12px; }
+.download { flex: none; display: inline-flex; align-items: center; color: var(--teal); text-decoration: none; }
+.copy { min-height: 33px; padding: 5px 8px; font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (min-width: 570px) {
+  .shell { padding-top: 36px; }
+  .intro { padding-top: 37px; }
+  .card { padding: 22px; }
+}

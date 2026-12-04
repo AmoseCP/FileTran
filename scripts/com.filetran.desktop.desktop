@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=FileTran
+GenericName=Local File Transfer
+GenericName[zh_CN]=局域网文件互传
+Comment=Send files and text between your computer and phone
+Comment[zh_CN]=在电脑和手机之间互传文件与文本
+Exec=filetran
+Icon=folder-remote
+Terminal=false
+Categories=Network;FileTransfer;
+StartupWMClass=com.filetran.desktop
