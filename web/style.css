@@ -80,7 +80,13 @@ ol li:last-child { margin-bottom: 0; }
 .sender { display: block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
 .bubble { border-radius: 10px; padding: 10px 12px; background: var(--paper); }
 [data-sender="phone"] .bubble { background: var(--mint); }
-.message-text { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 8px; }
+.message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 8px;
+  -webkit-user-select: text;
+  user-select: text;
+}
 .attachment { justify-content: space-between; gap: 10px; }
 .attachment > div { min-width: 0; }
 .attachment strong { display: block; overflow-wrap: anywhere; }

@@ -421,10 +421,32 @@ impl Desktop {
                             ui.set_min_width((ui.available_width() - 19.0).max(0.0));
                             match message.payload {
                                 Payload::Text { text } => {
-                                    ui.label(text.as_ref());
-                                    if ui
-                                        .small_button(lang.text("复制文本", "Copy text"))
-                                        .clicked()
+                                    let mut read_only = text.as_ref();
+                                    let output = TextEdit::multiline(&mut read_only)
+                                        .id_salt(("transfer_text", message.id))
+                                        .frame(false)
+                                        .margin(Margin::ZERO)
+                                        .desired_width(f32::INFINITY)
+                                        .desired_rows(1)
+                                        .show(ui);
+                                    output.response.context_menu(|ui| {
+                                        let selected = output
+                                            .state
+                                            .cursor
+                                            .char_range()
+                                            .filter(|range| !range.is_empty());
+                                        let copy = Button::new(
+                                            lang.text("复制所选文字", "Copy selection"),
+                                        );
+                                        if ui.add_enabled(selected.is_some(), copy).clicked()
+                                            && let Some(range) = selected
+                                        {
+                                            ui.ctx().copy_text(range.slice_str(&text).to_owned());
+                                            self.notice = Some(Notice::Copied);
+                                            ui.close();
+                                        }
+                                    });
+                                    if ui.small_button(lang.text("复制全文", "Copy all")).clicked()
                                     {
                                         ui.ctx().copy_text(text.to_string());
                                         self.notice = Some(Notice::Copied);
@@ -685,7 +707,7 @@ fn set_style(ctx: &Context) {
     visuals.widgets.hovered.bg_fill = LIGHT_TEAL;
     visuals.widgets.hovered.weak_bg_fill = LIGHT_TEAL;
     visuals.widgets.active.bg_fill = LINE;
-    visuals.selection.bg_fill = LIGHT_TEAL;
+    visuals.selection.bg_fill = Color32::from_rgb(151, 217, 197);
     visuals.selection.stroke = Stroke::new(1.0_f32, TEAL);
     ctx.set_visuals(visuals);
     ctx.style_mut(|style| {

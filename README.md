@@ -6,7 +6,7 @@ Rust 桌面应用，支持 Windows、macOS 和 Linux。手机用相机扫码，�
 
 1. 打开电脑上的 FileTran，将手机和电脑连到同一 Wi-Fi。若系统询问是否允许网络访问，请允许访问受信任的本地网络。
 2. 在手机上扫描二维码，打开连接页。有效期为 **60 秒**，点击 **刷新二维码** 会立即让旧码失效。已配对的手机可继续传输。
-3. 电脑和手机均可通过 **选择文件** 发送。Windows、macOS 和 Linux X11 下，电脑也可拖入文件。收到文本后可复制，收到文件后可保存或下载。每个文件最大 **512 MiB**，文本消息最大 **32 KiB**（UTF-8）。
+3. 电脑和手机均可通过 **选择文件** 发送。Windows、macOS 和 Linux X11 下，电脑也可拖入文件。在传输记录中可选中文字后复制，或点击「复制全文」。收到文件后可保存或下载。每个文件最大 **512 MiB**，文本消息最大 **32 KiB**（UTF-8）。
 4. 多台手机可在同一个二维码的有效期内分别扫码。电脑在传输记录上方选择目标手机。
 
 如果扫码后打不开，可在桌面左侧切换 **局域网地址** 并重新扫码。访客 Wi-Fi 的设备隔离功能可能阻止连接。传输使用局域网 HTTP，适合受信任的 Wi-Fi。文件在桌面应用运行期间暂存在电脑上，请及时保存需要保留的文件。关闭应用后会话结束。
@@ -24,13 +24,13 @@ Linux 提供 x86_64（Intel / AMD）和 ARM64 两个版本。支持 Wayland 和 
 
 | 系统 | 安装包 |
 | --- | --- |
-| Ubuntu、Debian 和 Linux Mint | 安装 `dist/filetran_0.1.2_amd64.deb` 或 `dist/filetran_0.1.2_arm64.deb`，然后从应用菜单打开 FileTran。 |
+| Ubuntu、Debian 和 Linux Mint | 安装 `dist/filetran_0.1.3_amd64.deb` 或 `dist/filetran_0.1.3_arm64.deb`，然后从应用菜单打开 FileTran。 |
 | Fedora、Arch、openSUSE 等使用 glibc 的发行版 | 解压 `dist/FileTran-Linux-x86_64.tar.gz` 或 `dist/FileTran-Linux-aarch64.tar.gz`，在解压目录运行 `./filetran`。 |
 
 APT 安装示例（ARM64 请换成对应的包）：
 
 ```sh
-sudo apt install ./dist/filetran_0.1.2_amd64.deb
+sudo apt install ./dist/filetran_0.1.3_amd64.deb
 ```
 
 便携版以 glibc 2.31 为兼容基线，需要已有桌面环境和 OpenGL/EGL 运行库。文件选择和保存需要支持文件选择的桌面 Portal 或 Zenity。使用 musl 的 Alpine Linux 不适用该便携包。
