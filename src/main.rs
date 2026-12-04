@@ -41,6 +41,9 @@ fn run() -> Result<(), Box<dyn Error>> {
 
     let options = eframe::NativeOptions {
         viewport,
+        // Direct3D 12 uses the graphics drivers shipped with Windows on ARM.
+        #[cfg(all(windows, target_arch = "aarch64"))]
+        renderer: eframe::Renderer::Wgpu,
         ..Default::default()
     };
     eframe::run_native(

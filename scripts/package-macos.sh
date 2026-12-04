@@ -21,7 +21,8 @@ done
 mkdir -p dist
 staging="$(mktemp -d "${TMPDIR:-/tmp}/filetran-package.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
-app="$staging/FileTran.app"
+image_root="$staging/image"
+app="$image_root/FileTran.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp scripts/Info.plist "$app/Contents/Info.plist"
 cp assets/NotoSansSC-OFL.txt "$app/Contents/Resources/"
@@ -29,5 +30,9 @@ cp assets/NotoSansSC-OFL.txt "$app/Contents/Resources/"
 /usr/bin/codesign --force --sign - "$app"
 /usr/bin/codesign --verify --strict "$app"
 /usr/bin/ditto -c -k --keepParent "$app" "$staging/FileTran-macOS.zip"
-mv -f "$staging/FileTran-macOS.zip" dist/FileTran-macOS.zip
-echo "dist/FileTran-macOS.zip"
+ln -s /Applications "$image_root/Applications"
+/usr/bin/hdiutil create -quiet -fs HFS+ -format UDZO -volname FileTran \
+  -srcfolder "$image_root" -o "$staging/FileTran-macOS.dmg"
+/usr/bin/hdiutil verify -quiet "$staging/FileTran-macOS.dmg"
+mv -f "$staging/FileTran-macOS.zip" "$staging/FileTran-macOS.dmg" dist/
+printf '%s\n' dist/FileTran-macOS.zip dist/FileTran-macOS.dmg

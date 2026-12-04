@@ -21,19 +21,32 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: FileTran-macOS
-          path: dist/FileTran-macOS.zip
+          path: |
+            dist/FileTran-macOS.dmg
+            dist/FileTran-macOS.zip
 
   windows:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            arch: x64
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: rustup update stable
-      - run: cargo test --locked
-      - run: ./scripts/package-windows.ps1
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo test --locked --target ${{ matrix.target }}
+      - run: ./scripts/package-windows.ps1 -Architecture ${{ matrix.arch }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: FileTran-Windows-x64
-          path: dist/FileTran-Windows-x64.zip
+          name: FileTran-Windows-${{ matrix.arch }}
+          path: dist/FileTran-Windows-${{ matrix.arch }}.zip
 
   linux:
     strategy:

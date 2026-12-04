@@ -15,8 +15,8 @@ Rust 桌面应用，支持 Windows、macOS 和 Linux。手机用相机扫码，�
 
 从 [GitHub Releases](https://github.com/AmoseCP/FileTran/releases/latest) 下载对应系统的发行包。下方的 `dist/` 路径适用于本地构建。
 
-- **macOS 12 或更高版本**：解压 `dist/FileTran-macOS.zip`，打开 `FileTran.app`。通用版本支持 Apple Silicon 与 Intel。应用使用临时本地签名，未做 Apple 公证。若从网上下载后被 Gatekeeper 拦截，可在确认来源后从「系统设置 → 隐私与安全性」打开。
-- **Windows 10/11 x64**：打开 `dist/FileTran-Windows-x64.zip` 中的 `FileTran.exe`，或在 Windows 上按以下命令构建。首次启动时，可按系统提示允许专用网络访问。
+- **macOS 12 或更高版本**：打开 `dist/FileTran-macOS.dmg`，将 `FileTran.app` 拖到「应用程序」文件夹。也可从 `dist/FileTran-macOS.zip` 解压安装。通用版本支持 Apple Silicon 与 Intel。应用使用临时本地签名，未做 Apple 公证。若从网上下载后被 Gatekeeper 拦截，可在确认来源后从「系统设置 → 隐私与安全性」打开。
+- **Windows**：Intel / AMD 64 位电脑下载 `FileTran-Windows-x64.zip`。Windows 11 ARM64 电脑下载 `FileTran-Windows-ARM64.zip`。解压后打开 `FileTran.exe`。首次启动时，可按系统提示允许专用网络访问。
 
 ### Linux 安装
 
@@ -24,13 +24,13 @@ Linux 提供 x86_64（Intel / AMD）和 ARM64 两个版本。支持 Wayland 和 
 
 | 系统 | 安装包 |
 | --- | --- |
-| Ubuntu、Debian 和 Linux Mint | 安装 `dist/filetran_0.1.0_amd64.deb` 或 `dist/filetran_0.1.0_arm64.deb`，然后从应用菜单打开 FileTran。 |
+| Ubuntu、Debian 和 Linux Mint | 安装 `dist/filetran_0.1.1_amd64.deb` 或 `dist/filetran_0.1.1_arm64.deb`，然后从应用菜单打开 FileTran。 |
 | Fedora、Arch、openSUSE 等使用 glibc 的发行版 | 解压 `dist/FileTran-Linux-x86_64.tar.gz` 或 `dist/FileTran-Linux-aarch64.tar.gz`，在解压目录运行 `./filetran`。 |
 
 APT 安装示例（ARM64 请换成对应的包）：
 
 ```sh
-sudo apt install ./dist/filetran_0.1.0_amd64.deb
+sudo apt install ./dist/filetran_0.1.1_amd64.deb
 ```
 
 便携版以 glibc 2.31 为兼容基线，需要已有桌面环境和 OpenGL/EGL 运行库。文件选择和保存需要支持文件选择的桌面 Portal 或 Zenity。使用 musl 的 Alpine Linux 不适用该便携包。
@@ -51,11 +51,12 @@ rustup target add aarch64-apple-darwin x86_64-apple-darwin
 scripts/package-macos.sh universal
 ```
 
-Windows（MSVC 工具链需安装 Visual Studio 的 C++ 生成工具）：
+Windows（通过 Visual Studio 安装对应架构的 MSVC C++ 生成工具）：
 
 ```powershell
-./scripts/package-windows.ps1
-# dist\FileTran-Windows-x64.zip
+rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+./scripts/package-windows.ps1 -Architecture x64
+./scripts/package-windows.ps1 -Architecture ARM64
 ```
 
 Linux 发布包（采用 Debian 11 构建环境）：
