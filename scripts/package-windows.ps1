@@ -11,7 +11,8 @@ $target, $archive = switch ($Architecture) {
 $ErrorActionPreference = 'Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
 try {
-    cargo build --locked --release --target $target
+    $runtime = "target.${target}.rustflags=['-C', 'target-feature=+crt-static']"
+    cargo build --locked --release --target $target --config $runtime
     if ($LASTEXITCODE -ne 0) { throw 'Cargo build failed' }
 
     $staging = Join-Path ([System.IO.Path]::GetTempPath()) ("filetran-" + [guid]::NewGuid())
