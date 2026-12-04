@@ -32,7 +32,9 @@ fn run() -> Result<(), Box<dyn Error>> {
     };
     runtime.spawn(http::start(listener, shared.clone()));
 
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/FileTran.png"))?;
     let viewport = eframe::egui::ViewportBuilder::default()
+        .with_icon(icon)
         .with_title("FileTran · 文件互传")
         .with_inner_size([1020.0, 720.0])
         .with_min_inner_size([860.0, 620.0]);
